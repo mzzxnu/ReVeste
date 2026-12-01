@@ -1,0 +1,309 @@
+
+/* CONFIGURAÇÃO GERAL */
+
+:host {
+  display: block;
+}
+
+/* BANNER PRINCIPAL */
+
+.boas-vindas {
+  display: flex;
+  min-height: 260px;
+  background: #eee6d9;
+  border: 1px solid #e5d8c8;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.texto-banner {
+  padding: 32px;
+  flex: 1;
+}
+
+.sobrelinha {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #78836b;
+  font-weight: 700;
+}
+
+h1 {
+  font: 700 clamp(30px, 4vw, 48px)/1.08 Georgia, serif;
+  color: #344e3a;
+  margin: 14px 0;
+}
+
+h1 em {
+  display: block;
+  color: #b87579;
+  font-weight: 500;
+}
+
+.texto-banner p {
+  max-width: 430px;
+  color: #555b4f;
+  line-height: 1.7;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.botao-rosa {
+  background: #c77980;
+  color: white;
+  border: 0;
+  border-radius: 24px;
+  padding: 12px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.botao-rosa:hover {
+  background: #a95f68;
+}
+
+.botao-rosa:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* FOTOGRAFIA DO BANNER */
+
+.banner-decorativo {
+  width: 42%;
+  min-height: 260px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.banner-decorativo img {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* AÇÕES RÁPIDAS */
+
+.atalhos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.atalho {
+  min-height: 95px;
+  border: 0;
+  border-radius: 13px;
+  color: white;
+  font-size: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.atalho:hover {
+  transform: translateY(-3px);
+}
+
+.atalho span {
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.rosa {
+  background: #b87579;
+}
+
+.verde {
+  background: #6b7f61;
+}
+
+/* PAINÉIS */
+
+.painel {
+  background: #fffdf9;
+  border: 1px solid #e5d8c8;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.cabecalho-secao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font: 600 24px Georgia, serif;
+  color: #344e3a;
+  margin: 5px 0 0;
+}
+
+.contador {
+  font-size: 12px;
+  color: #6b7f61;
+}
+
+/* FORMULÁRIO */
+
+.formulario form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: #465341;
+}
+
+input,
+select {
+  border: 1px solid #d9cebf;
+  background: #fffefa;
+  border-radius: 9px;
+  padding: 11px;
+  color: #344e3a;
+  min-width: 0;
+}
+
+form button {
+  align-self: end;
+  min-height: 40px;
+}
+
+.fechar {
+  background: #eee8df;
+  border: 0;
+  border-radius: 20px;
+  padding: 8px 13px;
+  color: #344e3a;
+  cursor: pointer;
+}
+
+/* PRÉVIA DA IMAGEM */
+
+.previa-imagem {
+  grid-column: 1 / -1;
+  margin: 10px 0;
+  padding: 12px;
+  background: #f8f3ed;
+  border: 1px dashed #d9cebf;
+  border-radius: 12px;
+}
+
+.previa-imagem img {
+  display: block;
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+input[type="file"] {
+  width: 100%;
+  box-sizing: border-box;
+  background: #fffdf9;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* BUSCA E FILTROS */
+
+.filtros {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.filtros input {
+  flex: 1;
+}
+
+/* GRADE DAS PEÇAS */
+
+.grade-pecas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* ESTADO VAZIO */
+
+.vazio {
+  text-align: center;
+  padding: 35px;
+  color: #6b7f61;
+}
+
+.vazio span {
+  font-size: 45px;
+}
+
+.vazio h3 {
+  font: 22px Georgia, serif;
+  color: #344e3a;
+}
+
+.vazio p {
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+  .grade-pecas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .atalhos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .boas-vindas {
+    min-height: 0;
+  }
+
+  .banner-decorativo {
+    display: none;
+  }
+
+  .texto-banner {
+    padding: 23px;
+  }
+
+  .grade-pecas {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario form {
+    grid-template-columns: 1fr;
+  }
+
+  .painel {
+    padding: 14px;
+  }
+
+  .filtros {
+    flex-direction: column;
+  }
+}

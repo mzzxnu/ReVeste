@@ -1,0 +1,179 @@
+
+/* CARD PRINCIPAL */
+
+.peca-card {
+  background: #fffdf9;
+  border: 1px solid #e5d8c8;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(52, 78, 58, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.peca-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(52, 78, 58, 0.13);
+}
+
+/* FOTOGRAFIA DA PEÇA */
+
+.imagem-peca {
+  width: 100%;
+  height: 230px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: linear-gradient(145deg, #e9e2d6, #d8dfd0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.imagem-peca img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.peca-card:hover .imagem-peca img {
+  transform: scale(1.04);
+}
+
+.icone-roupa {
+  font-size: 55px;
+  color: #52664b;
+}
+
+/* ETIQUETA DE STATUS */
+
+.status {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: #f5efe6;
+  color: #344e3a;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.status.concluida {
+  background: #dce8d7;
+}
+
+/* INFORMAÇÕES */
+
+.informacoes {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.titulo-linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: flex-start;
+  min-height: 42px;
+}
+
+h3 {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  color: #344e3a;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.destino {
+  font-size: 10px;
+  color: #a65f66;
+  background: #f3e2e0;
+  padding: 5px 9px;
+  border-radius: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.informacoes p {
+  font-size: 12px;
+  color: #6d7065;
+  margin: 10px 0 0;
+}
+
+.conservacao {
+  color: #8a8277 !important;
+}
+
+/* BOTÕES */
+
+.acoes {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.botao-concluir {
+  background: #6b7f61;
+  color: white;
+  flex: 1;
+}
+
+.botao-concluir:hover {
+  background: #52664b;
+}
+
+.botao-remover {
+  background: #f2e6e1;
+  color: #925b5c;
+}
+
+.botao-remover:hover {
+  background: #ead5d0;
+}
+
+/* TELAS MENORES */
+
+@media (max-width: 560px) {
+  .imagem-peca {
+    height: 180px;
+  }
+
+  .informacoes {
+    padding: 12px;
+  }
+
+  h3 {
+    font-size: 16px;
+  }
+}
+
+.botao-editar {
+  background: #eee6d9;
+  color: #52664b;
+}
+
+.botao-editar:hover {
+  background: #e1d6c5;
+}

@@ -1,0 +1,255 @@
+
+<div class="app-shell">
+
+  <!-- CABEÇALHO -->
+  <header class="topbar">
+
+    <!-- LOGO REVESTE -->
+    <a routerLink="/home" class="logo">
+      <img
+        src="/logo-reveste.png"
+        alt="ReVeste — Organize, troque, doe e reaproveite">
+    </a>
+
+    <!-- BUSCA -->
+    <label class="busca-topo">
+
+      <svg viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" aria-hidden="true">
+
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m16 16 4 4"/>
+
+      </svg>
+
+      <input
+        type="search"
+        placeholder="Buscar roupas, categorias ou pessoas..."
+        aria-label="Buscar">
+
+    </label>
+
+    <!-- PERFIL -->
+    <div class="perfil">
+
+      <button
+        class="botao-icone"
+        type="button"
+        aria-label="Notificações">
+
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round">
+
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+          <path d="M10 21h4"/>
+
+        </svg>
+
+        <span class="notificacao"></span>
+
+      </button>
+
+      <span class="avatar">M</span>
+      <span>Meu perfil</span>
+
+      <svg class="seta-perfil"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        aria-hidden="true">
+
+        <path d="m7 10 5 5 5-5"/>
+
+      </svg>
+
+    </div>
+
+  </header>
+
+
+  <!-- ESTRUTURA PRINCIPAL -->
+  <div class="layout">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+      <nav class="menu">
+
+        <!-- INÍCIO -->
+        <a
+          routerLink="/home"
+          routerLinkActive="ativo"
+          [routerLinkActiveOptions]="{ exact: true }">
+
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>
+          </svg>
+
+          Início
+
+        </a>
+
+
+        <!-- MINHAS PEÇAS -->
+        <a routerLink="/home" fragment="minhas-pecas">
+
+          <svg viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+
+            <path d="M12 3a2 2 0 0 0-2 2c0 1.1.9 2 2 2"/>
+            <path d="m12 7-9 9a2 2 0 0 0 1.4 3.4h15.2A2 2 0 0 0 21 16L12 7Z"/>
+
+          </svg>
+
+          Minhas Peças
+
+        </a>
+
+
+        <!-- TROCAS -->
+        <a routerLink="/home" fragment="trocas">
+
+          <svg viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <path d="M20 7h-5l2-2"/>
+            <path d="M4 17h5l-2 2"/>
+            <path d="M5 9a8 8 0 0 1 13-3l2 1"/>
+            <path d="M19 15a8 8 0 0 1-13 3l-2-1"/>
+
+          </svg>
+
+          Trocas
+
+        </a>
+
+
+        <!-- DOAÇÕES -->
+        <a routerLink="/home" fragment="doacoes">
+
+          <svg viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 8.8 2.4Z"/>
+
+          </svg>
+
+          Doações
+
+        </a>
+
+
+        <!-- REAPROVEITAMENTO -->
+        <a routerLink="/home" fragment="reaproveitamento">
+
+          <svg viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+
+            <path d="m7 7 3-4 3 5"/>
+            <path d="M10 3h3a8 8 0 0 1 7 11"/>
+            <path d="m17 17-3 4-3-5"/>
+            <path d="M14 21h-3a8 8 0 0 1-7-11"/>
+            <path d="m4 7 5 1-3 4"/>
+
+          </svg>
+
+          Reaproveitamento
+
+        </a>
+
+
+        <!-- IMPACTO -->
+        <a routerLink="/impacto" routerLinkActive="ativo">
+
+          <svg viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <path d="M20 4C10 3 4 8 4 15c0 3 2 5 5 5 7 0 12-7 11-16Z"/>
+            <path d="M3 21c3-6 7-10 13-14"/>
+
+          </svg>
+
+          Impacto
+
+        </a>
+
+      </nav>
+
+
+      <!-- FRASE LATERAL -->
+      <div class="frase-lateral">
+
+        <svg
+          viewBox="0 0 80 80"
+          class="folha-decorativa"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.4"
+          aria-hidden="true">
+
+          <path d="M12 65C20 40 40 20 68 10"/>
+          <path d="M23 45C9 34 10 19 12 12c15 2 25 13 22 27"/>
+          <path d="M39 30C39 15 51 5 65 4c2 15-7 27-21 30"/>
+
+        </svg>
+
+        <p>
+          Pequenas escolhas,<br>
+          grandes impactos.
+        </p>
+
+        <small>Vista-se de consciência.</small>
+
+      </div>
+
+    </aside>
+
+
+    <!-- CONTEÚDO -->
+    <div class="conteudo">
+
+      <main class="pagina">
+        <router-outlet />
+      </main>
+
+      <!-- RODAPÉ -->
+      <footer class="rodape">
+
+        <span>ReVeste</span>
+
+        <span>Organize · Troque · Doe · Reaproveite</span>
+
+        <span>Moda consciente é um ato de amor pelo planeta.</span>
+
+      </footer>
+
+    </div>
+
+  </div>
+
+</div>

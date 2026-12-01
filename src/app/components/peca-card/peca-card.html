@@ -1,0 +1,70 @@
+
+<article class="peca-card">
+
+  <div class="imagem-peca">
+
+    @if (peca().imagem) {
+      <img
+        [src]="peca().imagem"
+        [alt]="peca().nome">
+    } @else {
+      <span class="icone-roupa">♧</span>
+    }
+
+    <span
+      class="status"
+      [class.concluida]="peca().concluida">
+
+      {{ peca().concluida ? 'Ação realizada' : 'Disponível' }}
+
+    </span>
+
+  </div>
+
+  <div class="informacoes">
+
+    <div class="titulo-linha">
+      <h3>{{ peca().nome }}</h3>
+      <span class="destino">{{ peca().destino }}</span>
+    </div>
+
+    <p>{{ peca().categoria }} · Tamanho {{ peca().tamanho }}</p>
+
+    <p class="conservacao">
+      {{ peca().conservacao }}
+    </p>
+
+    <div class="acoes">
+
+      <button
+        type="button"
+        class="botao-editar"
+        (click)="editar.emit(peca())">
+
+        Editar
+
+      </button>
+
+      <button
+        type="button"
+        class="botao-concluir"
+        (click)="concluir.emit(peca().id)">
+
+        {{ peca().concluida ? 'Desfazer' : 'Concluir ação' }}
+
+      </button>
+
+      <button
+        type="button"
+        class="botao-remover"
+        (click)="remover.emit(peca().id)">
+
+        Remover
+
+      </button>
+
+    </div>
+
+  </div>
+
+</article>

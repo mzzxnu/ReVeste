@@ -1,0 +1,100 @@
+<section class="impacto-container">
+
+  <span class="sobrelinha">MODA CONSCIENTE</span>
+
+  <h1>Pequenas escolhas, grandes impactos.</h1>
+
+  <p class="descricao">
+    Cada peça que ganha uma nova história representa
+    um passo em direção a um futuro mais sustentável.
+  </p>
+
+  <div class="grade-indicadores">
+
+    <article class="indicador">
+      <span>♧</span>
+      <h2>{{ totalPecas() }}</h2>
+      <p>Peças organizadas</p>
+    </article>
+
+    <article class="indicador">
+      <span>♡</span>
+      <h2>{{ totalDoacoes() }}</h2>
+      <p>Peças destinadas à doação</p>
+    </article>
+
+    <article class="indicador">
+      <span>⟳</span>
+      <h2>{{ totalTrocas() }}</h2>
+      <p>Peças destinadas à troca</p>
+    </article>
+
+    <article class="indicador">
+      <span>♻</span>
+      <h2>{{ totalReutilizacoes() }}</h2>
+      <p>Peças para reutilização</p>
+    </article>
+
+  </div>
+
+  <section class="resumo">
+    <h2>Seu movimento sustentável</h2>
+
+    <p>
+      {{ totalConcluidas() }} ações concluídas de
+      {{ totalPecas() }} peças cadastradas.
+    </p>
+
+    <div class="barra">
+      <div
+        class="progresso"
+        [style.width.%]="totalPecas() > 0
+          ? totalConcluidas() / totalPecas() * 100
+          : 0">
+      </div>
+    </div>
+  </section>
+
+  <section class="meta-semanal">
+
+  <span class="sobrelinha">SEU DESAFIO DA SEMANA</span>
+
+  <h2>Minha meta sustentável 🌿</h2>
+
+  <p>
+    Você concluiu
+    <strong>{{ acoesDaSemana() }}</strong>
+    de
+    <strong>{{ metaSemanal }}</strong>
+    ações nesta semana.
+  </p>
+
+  <div class="barra">
+    <div
+      class="progresso"
+      [style.width.%]="progressoSemanal()">
+    </div>
+  </div>
+
+  @if (acoesRestantes() > 0) {
+
+    <p>
+      Faltam {{ acoesRestantes() }}
+      ações para alcançar sua meta!
+    </p>
+
+  } @else {
+
+    <p>
+      🎉 Parabéns! Você alcançou sua meta semanal!
+    </p>
+
+  }
+
+</section>
+
+  <p class="mensagem">
+    🌿 A moda circular começa com uma escolha consciente.
+  </p>
+
+</section>

@@ -1,0 +1,352 @@
+
+<!-- BANNER PRINCIPAL -->
+
+<section class="boas-vindas">
+
+  <div class="texto-banner">
+
+    <span class="sobrelinha">
+      MODA CIRCULAR · CONSUMO CONSCIENTE
+    </span>
+
+    <h1>
+      Peças que ganham
+      <em>novas histórias.</em>
+    </h1>
+
+    <p>
+      Organize, troque, doe e reaproveite.
+      Pequenas escolhas fazem diferença para o planeta.
+    </p>
+
+    <button
+      class="botao-rosa"
+      type="button"
+      (click)="idEmEdicao.set(null); cancelarFormulario(); mostrarFormulario.set(true)">
+
+      + Cadastrar nova peça
+
+    </button>
+
+  </div>
+
+  <div class="banner-decorativo">
+    <img
+      src="/banner-reveste.png"
+      alt="Arara com roupas sustentáveis">
+  </div>
+
+</section>
+
+
+<!-- AÇÕES RÁPIDAS -->
+
+<section class="atalhos">
+
+  <button
+    class="atalho rosa"
+    type="button"
+    (click)="idEmEdicao.set(null); cancelarFormulario(); mostrarFormulario.set(true)">
+
+    ♧
+    <span>Cadastrar<br>nova peça</span>
+
+  </button>
+
+  <button
+    class="atalho verde"
+    id="trocas"
+    type="button"
+    (click)="filtro.set('Troca')">
+
+    ⟳
+    <span>Ver peças<br>para troca</span>
+
+  </button>
+
+  <button
+    class="atalho rosa"
+    id="doacoes"
+    type="button"
+    (click)="filtro.set('Doação')">
+
+    ♡
+    <span>Ver peças<br>para doação</span>
+
+  </button>
+
+  <button
+    class="atalho verde"
+    id="reaproveitamento"
+    type="button"
+    (click)="filtro.set('Reutilização')">
+
+    ♻
+    <span>Reaproveitamento</span>
+
+  </button>
+
+</section>
+
+
+<!-- FORMULÁRIO DE CADASTRO E EDIÇÃO -->
+
+@if (mostrarFormulario()) {
+
+  <section class="formulario painel">
+
+    <div class="cabecalho-secao">
+
+      <div>
+
+        <span class="sobrelinha">
+          {{ idEmEdicao() !== null ? 'ATUALIZAÇÃO DE CADASTRO' : 'NOVO CADASTRO' }}
+        </span>
+
+        <h2>
+          {{ idEmEdicao() !== null ? 'Editar peça' : 'Adicionar uma peça' }}
+        </h2>
+
+      </div>
+
+      <button
+        class="fechar"
+        type="button"
+        (click)="cancelarFormulario()">
+
+        Cancelar
+
+      </button>
+
+    </div>
+
+
+    <form (ngSubmit)="salvarPeca()">
+
+      <!-- NOME -->
+
+      <label>
+        Nome da peça
+
+        <input
+          name="nome"
+          [(ngModel)]="nome"
+          placeholder="Ex.: Vestido floral"
+          required>
+      </label>
+
+
+      <!-- FOTOGRAFIA -->
+
+      <label>
+        Foto da peça
+
+        <input
+          type="file"
+          accept="image/*"
+          (change)="selecionarImagem($event)">
+      </label>
+
+
+      <!-- PRÉVIA DA IMAGEM -->
+
+      @if (imagemSelecionada()) {
+
+        <div class="previa-imagem">
+
+          <span class="sobrelinha">PRÉVIA DA FOTOGRAFIA</span>
+
+          <img
+            [src]="imagemSelecionada()!"
+            alt="Prévia da fotografia da peça">
+
+        </div>
+
+      }
+
+
+      <!-- CATEGORIA -->
+
+      <label>
+        Categoria
+
+        <select name="categoria" [(ngModel)]="categoria">
+
+          <option>Blusa</option>
+          <option>Calça</option>
+          <option>Vestido</option>
+          <option>Saia</option>
+          <option>Casaco</option>
+          <option>Calçado</option>
+          <option>Acessório</option>
+          <option>Outro</option>
+
+        </select>
+      </label>
+
+
+      <!-- TAMANHO -->
+
+      <label>
+        Tamanho
+
+        <select name="tamanho" [(ngModel)]="tamanho">
+
+          <option>PP</option>
+          <option>P</option>
+          <option>M</option>
+          <option>G</option>
+          <option>GG</option>
+          <option>Único</option>
+
+        </select>
+      </label>
+
+
+      <!-- CONSERVAÇÃO -->
+
+      <label>
+        Conservação
+
+        <select name="conservacao" [(ngModel)]="conservacao">
+
+          <option>Novo</option>
+          <option>Ótimo estado</option>
+          <option>Bom estado</option>
+          <option>Precisa de reparo</option>
+
+        </select>
+      </label>
+
+
+      <!-- DESTINO -->
+
+      <label>
+        Destino
+
+        <select name="destino" [(ngModel)]="destino">
+
+          <option>Doação</option>
+          <option>Troca</option>
+          <option>Reutilização</option>
+
+        </select>
+      </label>
+
+
+      <!-- SALVAR -->
+
+      <button
+        class="botao-rosa"
+        type="submit"
+        [disabled]="!nome.trim()">
+
+        {{ idEmEdicao() !== null ? 'Salvar alterações' : 'Salvar peça' }}
+
+      </button>
+
+    </form>
+
+  </section>
+
+}
+
+
+<!-- LISTAGEM DAS PEÇAS -->
+
+<section class="lista painel" id="minhas-pecas">
+
+  <div class="cabecalho-secao">
+
+    <div>
+
+      <span class="sobrelinha">
+        SEU GUARDA-ROUPA CONSCIENTE
+      </span>
+
+      <h2>Minhas peças</h2>
+
+    </div>
+
+    <span class="contador">
+
+      {{ pecas().length }}
+
+      {{ pecas().length === 1 ? 'peça cadastrada' : 'peças cadastradas' }}
+
+    </span>
+
+  </div>
+
+
+  <!-- BUSCA E FILTROS -->
+
+  <div class="filtros">
+
+    <input
+      aria-label="Buscar peças"
+      placeholder="Buscar peça ou categoria..."
+      [ngModel]="busca()"
+      (ngModelChange)="busca.set($event)">
+
+    <select
+      aria-label="Filtrar peças"
+      [ngModel]="filtro()"
+      (ngModelChange)="filtro.set($event)">
+
+      <option>Todas</option>
+      <option>Doação</option>
+      <option>Troca</option>
+      <option>Reutilização</option>
+
+    </select>
+
+  </div>
+
+
+  <!-- CARDS -->
+
+  @if (pecasFiltradas().length > 0) {
+
+    <div class="grade-pecas">
+
+      @for (peca of pecasFiltradas(); track peca.id) {
+
+        <app-peca-card
+          [peca]="peca"
+          (concluir)="concluirPeca($event)"
+          (remover)="removerPeca($event)"
+          (editar)="iniciarEdicao($event)" />
+
+      }
+
+    </div>
+
+  } @else {
+
+    <!-- ESTADO VAZIO -->
+
+    <div class="vazio">
+
+      <span>♧</span>
+
+      <h3>Nenhuma peça encontrada</h3>
+
+      <p>
+        Cadastre sua primeira peça ou altere os filtros.
+      </p>
+
+      <button
+        class="botao-rosa"
+        type="button"
+        (click)="cancelarFormulario(); mostrarFormulario.set(true)">
+
+        Cadastrar peça
+
+      </button>
+
+    </div>
+
+  }
+
+</section>
